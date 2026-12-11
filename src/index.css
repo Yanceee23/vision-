@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+/* Colores del plan (contraste WCAG AA) */
+@theme {
+  --color-crema: #F7F5F2;
+  --color-borde: #E2E6EA;
+  --color-texto: #2E3440;
+  --color-texto2: #4A5563;
+  --color-primario: #3B6E8F;
+  --color-secundario: #E3EEF5;
+  --color-exito: #2F6B4F;
+  --color-exito-bg: #E4F2EA;
+  --color-aviso: #7A5A12;
+  --color-aviso-bg: #FBF1DC;
+  --color-error: #9B2C2C;
+  --color-error-bg: #FBE5E5;
+  --color-foco: #1F4E79;
+}
+
+html {
+  font-size: 18px;
+  background: var(--color-crema);
+  color: var(--color-texto);
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+/* Foco siempre visible: contorno 3px, separación 2px */
+:focus-visible {
+  outline: 3px solid var(--color-foco);
+  outline-offset: 2px;
+}
