@@ -29,6 +29,15 @@ export default function CameraCapture({ onCapture, disabled }) {
 
   useEffect(() => apagar, [])
 
+  // Conectar el stream cuando el <video> ya existe en la página
+  useEffect(() => {
+    const v = videoRef.current
+    if (activa && v && streamRef.current) {
+      v.srcObject = streamRef.current
+      v.play().catch(() => {})
+    }
+  }, [activa])
+
   const activar = async () => {
     setError('')
     if (!navigator.mediaDevices?.getUserMedia) {
@@ -38,13 +47,6 @@ export default function CameraCapture({ onCapture, disabled }) {
       const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false })
       streamRef.current = stream
       setActiva(true)
-      // Esperar a que el <video> exista
-      setTimeout(() => {
-        if (videoRef.current) {
-          videoRef.current.srcObject = stream
-          videoRef.current.play().catch(() => {})
-        }
-      }, 0)
     } catch (err) {
       if (err.name === 'NotAllowedError') setError('Permiso de cámara denegado. Actívalo en el navegador o elige una imagen.')
       else if (err.name === 'NotFoundError') setError('No se encontró una cámara. Elige una imagen.')
@@ -99,6 +101,7 @@ export default function CameraCapture({ onCapture, disabled }) {
         <video
           ref={videoRef}
           aria-label="Vista de la cámara"
+          autoPlay
           playsInline
           muted
           className="w-full rounded-xl border border-borde bg-black"
