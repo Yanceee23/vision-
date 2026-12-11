@@ -4,6 +4,10 @@ import Home from './pages/Home.jsx'
 import Login from './pages/Login.jsx'
 import Dictado from './pages/Dictado.jsx'
 import Lector from './pages/Lector.jsx'
+import Objetos from './pages/Objetos.jsx'
+import Billetes from './pages/Billetes.jsx'
+import Calculadora from './pages/Calculadora.jsx'
+import Preguntas from './pages/Preguntas.jsx'
 import EnConstruccion from './pages/EnConstruccion.jsx'
 import { FEATURES } from './features.js'
 import { useAuth } from './auth/AuthContext.jsx'
@@ -17,6 +21,10 @@ const TITULOS = {
 const PAGINAS = {
   dictado: Dictado,
   lector: Lector,
+  objetos: Objetos,
+  billetes: Billetes,
+  calculadora: Calculadora,
+  preguntas: Preguntas,
 }
 
 export default function App() {
